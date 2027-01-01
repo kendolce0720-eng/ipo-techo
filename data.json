@@ -1,0 +1,530 @@
+{
+  "lastUpdated": "2027-01-01 21:00 JST",
+  "notify": {
+    "enabled": true,
+    "hour": 9,
+    "minute": 0,
+    "sentKeys": {}
+  },
+  "items": [
+    {
+      "id": "ipo-720A",
+      "source": "REAL",
+      "listed": false,
+      "code": "720A",
+      "name": "ダイオーズ",
+      "market": "東証スタンダード",
+      "lead": "大和証券・みずほ証券",
+      "brokers": [
+        "大和証券",
+        "みずほ証券"
+      ],
+      "bbStart": "2027-01-18",
+      "bbEnd": "2027-01-22",
+      "buyStart": "2027-01-25",
+      "buyEnd": "2027-01-28",
+      "listingDate": "2027-02-02",
+      "offerPrice": 920,
+      "isEstimatedPrice": true,
+      "sharesPerBroker": 100,
+      "status": "未検討",
+      "estimates": [
+        {
+          "site": "IPOゲッターの投資日記",
+          "range": null,
+          "url": "#",
+          "updated": null
+        },
+        {
+          "site": "やさしいIPO株のはじめ方",
+          "range": null,
+          "url": "#",
+          "updated": null
+        },
+        {
+          "site": "初心者のためのIPO",
+          "range": null,
+          "url": "#",
+          "updated": null
+        }
+      ]
+    },
+    {
+      "id": "ipo-719A",
+      "source": "REAL",
+      "listed": false,
+      "code": "719A",
+      "name": "GMOサイバーセキュリティ byイエラエ",
+      "market": "東証グロース",
+      "lead": "大和証券",
+      "brokers": [
+        "大和証券"
+      ],
+      "bbStart": "2027-01-19",
+      "bbEnd": "2027-01-25",
+      "buyStart": "2027-01-26",
+      "buyEnd": "2027-01-29",
+      "listingDate": "2027-02-03",
+      "offerPrice": 2390,
+      "isEstimatedPrice": true,
+      "sharesPerBroker": 100,
+      "status": "未検討",
+      "estimates": [
+        {
+          "site": "IPOゲッターの投資日記",
+          "range": null,
+          "url": "#",
+          "updated": null
+        },
+        {
+          "site": "やさしいIPO株のはじめ方",
+          "range": null,
+          "url": "#",
+          "updated": null
+        },
+        {
+          "site": "初心者のためのIPO",
+          "range": null,
+          "url": "#",
+          "updated": null
+        }
+      ]
+    },
+    {
+      "id": "ipo-722A",
+      "source": "REAL",
+      "listed": false,
+      "code": "722A",
+      "name": "キーストーン・パートナース",
+      "market": "東証スタンダード",
+      "lead": "大和証券",
+      "brokers": [
+        "大和証券",
+        "SBI証券"
+      ],
+      "bbStart": "2027-01-20",
+      "bbEnd": "2027-01-26",
+      "buyStart": "2027-01-27",
+      "buyEnd": "2027-02-01",
+      "listingDate": "2027-02-04",
+      "offerPrice": 1610,
+      "isEstimatedPrice": true,
+      "sharesPerBroker": 100,
+      "status": "未検討",
+      "estimates": [
+        {
+          "site": "IPOゲッターの投資日記",
+          "range": null,
+          "url": "#",
+          "updated": null
+        },
+        {
+          "site": "やさしいIPO株のはじめ方",
+          "range": null,
+          "url": "#",
+          "updated": null
+        },
+        {
+          "site": "初心者のためのIPO",
+          "range": null,
+          "url": "#",
+          "updated": null
+        }
+      ]
+    },
+    {
+      "id": "ipo-723A",
+      "source": "REAL",
+      "listed": false,
+      "code": "723A",
+      "name": "スリーシェイク",
+      "market": "東証グロース",
+      "lead": "大和証券",
+      "brokers": [
+        "大和証券"
+      ],
+      "bbStart": "2027-01-21",
+      "bbEnd": "2027-01-27",
+      "buyStart": "2027-01-28",
+      "buyEnd": "2027-02-02",
+      "listingDate": "2027-02-05",
+      "offerPrice": 780,
+      "isEstimatedPrice": true,
+      "sharesPerBroker": 100,
+      "status": "未検討",
+      "estimates": [
+        {
+          "site": "IPOゲッターの投資日記",
+          "range": null,
+          "url": "#",
+          "updated": null
+        },
+        {
+          "site": "やさしいIPO株のはじめ方",
+          "range": null,
+          "url": "#",
+          "updated": null
+        },
+        {
+          "site": "初心者のためのIPO",
+          "range": null,
+          "url": "#",
+          "updated": null
+        }
+      ]
+    },
+    {
+      "id": "ipo-721A",
+      "source": "REAL",
+      "listed": false,
+      "code": "721A",
+      "name": "ヴィタ",
+      "market": "東証グロース",
+      "lead": "SMBC日興証券",
+      "brokers": [
+        "SMBC日興証券"
+      ],
+      "bbStart": "2027-01-25",
+      "bbEnd": "2027-01-29",
+      "buyStart": "2027-02-01",
+      "buyEnd": "2027-02-04",
+      "listingDate": "2027-02-09",
+      "offerPrice": 2130,
+      "isEstimatedPrice": true,
+      "sharesPerBroker": 100,
+      "status": "未検討",
+      "estimates": [
+        {
+          "site": "IPOゲッターの投資日記",
+          "range": null,
+          "url": "#",
+          "updated": null
+        },
+        {
+          "site": "やさしいIPO株のはじめ方",
+          "range": null,
+          "url": "#",
+          "updated": null
+        },
+        {
+          "site": "初心者のためのIPO",
+          "range": null,
+          "url": "#",
+          "updated": null
+        }
+      ]
+    },
+    {
+      "id": "ipo-711A",
+      "source": "REAL",
+      "listed": true,
+      "code": "711A",
+      "name": "ユニテックフーズ",
+      "market": "東証スタンダード",
+      "lead": "野村證券",
+      "brokers": [
+        "野村證券"
+      ],
+      "bbStart": "2026-12-07",
+      "bbEnd": "2026-12-11",
+      "buyStart": "2026-12-14",
+      "buyEnd": "2026-12-17",
+      "listingDate": "2026-12-22",
+      "offerPrice": 1250,
+      "isEstimatedPrice": false,
+      "sharesPerBroker": 100,
+      "status": "上場済",
+      "post": {
+        "conditionAmount": 125000,
+        "openPrice": 1335,
+        "currentPrice": 1376,
+        "history": [
+          {
+            "date": "2026-12-22",
+            "price": 1335
+          },
+          {
+            "date": "2026-12-29",
+            "price": 1440
+          },
+          {
+            "date": "2026-12-30",
+            "price": 1376
+          }
+        ]
+      }
+    },
+    {
+      "id": "ipo-249A",
+      "source": "REAL",
+      "listed": true,
+      "code": "249A",
+      "name": "ヒューマンアジャスト",
+      "market": "福証Q-Board",
+      "lead": "フィリップ・キャピタル証券",
+      "brokers": [
+        "フィリップ・キャピタル証券"
+      ],
+      "bbStart": "2026-12-04",
+      "bbEnd": "2026-12-10",
+      "buyStart": "2026-12-11",
+      "buyEnd": "2026-12-16",
+      "listingDate": "2026-12-21",
+      "offerPrice": 660,
+      "isEstimatedPrice": false,
+      "sharesPerBroker": 100,
+      "status": "上場済",
+      "post": {
+        "conditionAmount": 66000,
+        "openPrice": 560,
+        "currentPrice": 463,
+        "history": [
+          {
+            "date": "2026-12-21",
+            "price": 560
+          },
+          {
+            "date": "2026-12-29",
+            "price": 463
+          }
+        ]
+      }
+    },
+    {
+      "id": "ipo-687A",
+      "source": "REAL",
+      "listed": true,
+      "code": "687A",
+      "name": "コスモルート",
+      "market": "名証ネクスト",
+      "lead": "JTG証券",
+      "brokers": [
+        "JTG証券"
+      ],
+      "bbStart": "2026-12-04",
+      "bbEnd": "2026-12-10",
+      "buyStart": "2026-12-11",
+      "buyEnd": "2026-12-16",
+      "listingDate": "2026-12-21",
+      "offerPrice": 660,
+      "isEstimatedPrice": false,
+      "sharesPerBroker": 100,
+      "status": "上場済",
+      "post": {
+        "conditionAmount": 66000,
+        "openPrice": 730,
+        "currentPrice": 786,
+        "history": [
+          {
+            "date": "2026-12-21",
+            "price": 730
+          },
+          {
+            "date": "2026-12-28",
+            "price": 786
+          }
+        ]
+      }
+    },
+    {
+      "id": "ipo-686A",
+      "source": "REAL",
+      "listed": true,
+      "code": "686A",
+      "name": "IGホールディングス",
+      "market": "東証スタンダード",
+      "lead": "みずほ証券",
+      "brokers": [
+        "みずほ証券"
+      ],
+      "bbStart": "2026-12-03",
+      "bbEnd": "2026-12-09",
+      "buyStart": "2026-12-10",
+      "buyEnd": "2026-12-15",
+      "listingDate": "2026-12-18",
+      "offerPrice": 3470,
+      "isEstimatedPrice": false,
+      "sharesPerBroker": 100,
+      "status": "上場済",
+      "post": {
+        "conditionAmount": 347000,
+        "openPrice": 3190,
+        "currentPrice": 3040,
+        "history": [
+          {
+            "date": "2026-12-18",
+            "price": 3190
+          },
+          {
+            "date": "2026-12-29",
+            "price": 3030
+          },
+          {
+            "date": "2026-12-30",
+            "price": 3040
+          }
+        ]
+      }
+    },
+    {
+      "id": "ipo-688A",
+      "source": "REAL",
+      "listed": true,
+      "code": "688A",
+      "name": "コネクティ",
+      "market": "東証グロース",
+      "lead": "SMBC日興証券",
+      "brokers": [
+        "SMBC日興証券"
+      ],
+      "bbStart": "2026-12-03",
+      "bbEnd": "2026-12-09",
+      "buyStart": "2026-12-10",
+      "buyEnd": "2026-12-15",
+      "listingDate": "2026-12-18",
+      "offerPrice": 1620,
+      "isEstimatedPrice": false,
+      "sharesPerBroker": 100,
+      "status": "上場済",
+      "post": {
+        "conditionAmount": 162000,
+        "openPrice": 1500,
+        "currentPrice": 1340,
+        "history": [
+          {
+            "date": "2026-12-18",
+            "price": 1500
+          },
+          {
+            "date": "2026-12-29",
+            "price": 1380
+          },
+          {
+            "date": "2026-12-30",
+            "price": 1340
+          }
+        ]
+      }
+    },
+    {
+      "id": "ipo-710A",
+      "source": "REAL",
+      "listed": true,
+      "code": "710A",
+      "name": "GROWTH VERSE",
+      "market": "東証グロース",
+      "lead": "SBI証券",
+      "brokers": [
+        "SBI証券"
+      ],
+      "bbStart": "2026-12-03",
+      "bbEnd": "2026-12-09",
+      "buyStart": "2026-12-10",
+      "buyEnd": "2026-12-15",
+      "listingDate": "2026-12-18",
+      "offerPrice": 1890,
+      "isEstimatedPrice": false,
+      "sharesPerBroker": 100,
+      "status": "上場済",
+      "post": {
+        "conditionAmount": 189000,
+        "openPrice": 1800,
+        "currentPrice": 2118,
+        "history": [
+          {
+            "date": "2026-12-18",
+            "price": 1800
+          },
+          {
+            "date": "2026-12-29",
+            "price": 2094
+          },
+          {
+            "date": "2026-12-30",
+            "price": 2118
+          }
+        ]
+      }
+    },
+    {
+      "id": "ipo-680A",
+      "source": "REAL",
+      "listed": true,
+      "code": "680A",
+      "name": "パイフォトニクス",
+      "market": "名証ネクスト",
+      "lead": "アイザワ証券",
+      "brokers": [
+        "アイザワ証券"
+      ],
+      "bbStart": "2026-12-02",
+      "bbEnd": "2026-12-08",
+      "buyStart": "2026-12-10",
+      "buyEnd": "2026-12-15",
+      "listingDate": "2026-12-17",
+      "offerPrice": 1010,
+      "isEstimatedPrice": false,
+      "sharesPerBroker": 100,
+      "status": "上場済",
+      "post": {
+        "conditionAmount": 101000,
+        "openPrice": 1260,
+        "currentPrice": 2390,
+        "history": [
+          {
+            "date": "2026-12-17",
+            "price": 1260
+          },
+          {
+            "date": "2026-12-29",
+            "price": 2890
+          },
+          {
+            "date": "2026-12-30",
+            "price": 2390
+          }
+        ]
+      }
+    },
+    {
+      "id": "ipo-677A",
+      "source": "REAL",
+      "listed": true,
+      "code": "677A",
+      "name": "FOLIOホールディングス",
+      "market": "東証グロース",
+      "lead": "大和証券",
+      "brokers": [
+        "大和証券"
+      ],
+      "bbStart": "2026-12-02",
+      "bbEnd": "2026-12-08",
+      "buyStart": "2026-12-10",
+      "buyEnd": "2026-12-15",
+      "listingDate": "2026-12-17",
+      "offerPrice": 780,
+      "isEstimatedPrice": false,
+      "sharesPerBroker": 100,
+      "status": "上場済",
+      "post": {
+        "conditionAmount": 78000,
+        "openPrice": 721,
+        "currentPrice": 841,
+        "history": [
+          {
+            "date": "2026-12-17",
+            "price": 721
+          },
+          {
+            "date": "2026-12-29",
+            "price": 781
+          },
+          {
+            "date": "2026-12-30",
+            "price": 841
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPO手帳</title>
+  <style>
+    :root {
+      --bg: #f1f5f9; --panel: #ffffff; --text: #0f172a; --muted: #64748b;
+      --line: #cbd5e1; --accent: #0f766e; --today: #1a73e8;
+      --bar-bb: #6b1426; --bar-buy: #8c6607; --bar-list: #173459;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Noto Sans JP", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+    .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+    aside { background: #0f172a; color: #f8fafc; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    aside h1 { font-size: 1.1rem; margin: 0 0 8px; }
+    .nav-btn { width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px; border: 0; background: transparent; color: #cbd5e1; cursor: pointer; font-weight: 600; }
+    .nav-btn.active, .nav-btn:hover { background: #1e293b; color: #fff; }
+    main { padding: 16px; max-width: 1180px; width: 100%; margin: 0 auto; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; background: var(--panel); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; }
+    .tag-real { background: #ccfbf1; color: #115e59; }
+    .tag-monitor { background: #dbeafe; color: #1d4ed8; }
+    .tag-done { background: #e2e8f0; color: #475569; }
+    .rank-A { background: #fee2e2; color: #b91c1c; }
+    .rank-B { background: #dcfce7; color: #15803d; }
+    .rank-C { background: #fef9c3; color: #a16207; }
+    .rank-D { background: #e2e8f0; color: #334155; }
+    .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin: 10px 0; }
+    .metric-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; }
+    .metric-label { color: var(--muted); font-size: 0.73rem; }
+    .metric-val { font-weight: 700; margin-top: 2px; }
+    .est-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px; margin: 8px 0 10px; font-size: 0.82rem; }
+    .est-box ul { margin: 6px 0 0 18px; padding: 0; }
+    .status-bar { display: flex; align-items: center; gap: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 0.85rem; }
+    .status-bar strong { color: var(--muted); font-size: 0.8rem; }
+    .chart-wrap { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px; margin-top: 10px; }
+    .chart-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--muted); margin-bottom: 6px; }
+    .chart-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .line-sample { display: inline-block; width: 18px; height: 0; border-top: 2.5px solid; }
+    select, input, button { padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); font-size: 0.85rem; background: #fff; color: var(--text); cursor: pointer; }
+    button:hover { background: #f8fafc; }
+
+    .cal-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+    .cal-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; border-bottom: 1px solid var(--line); flex-wrap: wrap; gap: 8px; }
+    .cal-head-left { display: flex; align-items: center; gap: 8px; }
+    .cal-title { font-size: 1.15rem; font-weight: 700; margin-left: 6px; }
+    .cal-legend { display: flex; gap: 10px; font-size: 0.76rem; color: var(--muted); flex-wrap: wrap; }
+    .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 4px; vertical-align: middle; }
+    .cal-dow { display: grid; grid-template-columns: repeat(7, 1fr); border-bottom: 1px solid var(--line); background: #f8fafc; }
+    .cal-dow div { text-align: center; font-size: 0.78rem; color: var(--muted); padding: 6px 0; font-weight: 600; }
+    .cal-week { position: relative; border-bottom: 1px solid var(--line); min-height: 112px; display: flex; flex-direction: column; }
+    .cal-week:last-child { border-bottom: 0; }
+    .cal-days-bg { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(7, 1fr); pointer-events: none; }
+    .cal-days-bg div { border-right: 1px solid var(--line); }
+    .cal-days-bg div:last-child { border-right: 0; }
+    .cal-day-nums { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(7, 1fr); padding-top: 4px; }
+    .day-num { text-align: center; font-size: 0.8rem; font-weight: 600; height: 26px; display: flex; align-items: center; justify-content: center; }
+    .day-num.other-month { color: #94a3b8; }
+    .day-num.today span { background: var(--today); color: #fff; width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; }
+    .cal-bars { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 3px; column-gap: 2px; padding: 2px 3px 4px; }
+    .ev-bar { font-size: 0.74rem; font-weight: 600; color: #fff; padding: 2px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; border-radius: 4px; line-height: 1.4; }
+    .ev-bar.bb { background: var(--bar-bb); }
+    .ev-bar.buy { background: var(--bar-buy); }
+    .ev-bar.list { background: var(--bar-list); }
+    .ev-bar.cont-left { border-top-left-radius: 0; border-bottom-left-radius: 0; }
+    .ev-bar.cont-right { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+    .cal-more-row { position: relative; z-index: 3; display: grid; grid-template-columns: repeat(7, 1fr); padding-bottom: 4px; }
+    .cal-more-btn { font-size: 0.72rem; color: var(--muted); font-weight: 700; text-align: left; padding: 1px 6px; cursor: pointer; background: none; border: 0; }
+
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,.5); display: none; align-items: center; justify-content: center; z-index: 50; padding: 12px; }
+    .modal-bg.open { display: flex; }
+    .modal { background: #fff; border-radius: 12px; max-width: 520px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 16px; }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+
+    @media (max-width: 780px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { flex-direction: row; flex-wrap: wrap; align-items: center; }
+      .nav-btn { width: auto; }
+    }
+  </style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <h1>📘 IPO手帳</h1>
+    <button class="nav-btn active" data-view="list">IPO一覧</button>
+    <button class="nav-btn" data-view="calendar">カレンダー表示</button>
+    <button class="nav-btn" data-view="post">上場後の推移</button>
+    <button class="nav-btn" data-view="settings">通知・同期・管理</button>
+  </aside>
+  <main>
+    <div class="toolbar">
+      <label>証券会社:
+        <select id="fBroker"><option value="all">すべて</option></select>
+      </label>
+      <label>状況:
+        <select id="fStatus">
+          <option value="all">すべて</option>
+          <option>未検討</option><option>検討中</option><option>申込済み</option>
+          <option>当選</option><option>補欠</option><option>落選</option><option>購入済み</option>
+        </select>
+      </label>
+      <span id="syncBanner" style="margin-left:auto;font-size:0.8rem;color:var(--muted);"></span>
+    </div>
+    <div id="viewArea"><div class="card">データを読み込み中...</div></div>
+  </main>
+</div>
+
+<div id="dayModal" class="modal-bg">
+  <div class="modal">
+    <div class="modal-head">
+      <strong id="dayModalTitle">予定一覧</strong>
+      <button onclick="document.getElementById('dayModal').classList.remove('open')">✕</button>
+    </div>
+    <div id="dayModalBody"></div>
+  </div>
+</div>
+
+<script>
+const STATUSES = ["未検討","検討中","申込済み","当選","補欠","落選","購入済み"];
+const LOCAL_STATUS_KEY = "ipo_techo_status_overrides_v1";
+const TODAY_STR = new Date().toISOString().slice(0, 10);
+
+let db = { items: [], lastUpdated: "" };
+let statusOverrides = {};
+try { statusOverrides = JSON.parse(localStorage.getItem(LOCAL_STATUS_KEY) || "{}"); } catch (_) {}
+
+let currentView = "list";
+let calYear = new Date().getFullYear();
+let calMonth = new Date().getMonth();
+
+async function init() {
+  try {
+    const res = await fetch("./data.json?t=" + Date.now());
+    db = await res.json();
+    db.items.forEach(i => {
+      if (statusOverrides[i.id]) i.status = statusOverrides[i.id];
+    });
+  } catch (e) {
+    document.getElementById("viewArea").innerHTML = `<div class="card">data.json の読み込みに失敗しました。</div>`;
+    return;
+  }
+  render();
+}
+
+const fmtDate = (d) => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const parseDate = (s) => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate()+n); return x; };
+const median = (arr) => {
+  if (!arr || !arr.length) return null;
+  const s = [...arr].sort((a,b)=>a-b);
+  const m = Math.floor(s.length/2);
+  return s.length%2 ? s[m] : (s[m-1]+s[m])/2;
+};
+
+function calcEstimates(item) {
+  const list = Array.isArray(item.estimates) ? item.estimates : [];
+  const detail = list.map(e => ({ ...e, med: median(e.range) }));
+  const valid = detail.filter(e => e.med !== null);
+  const avg = valid.length ? Math.round(valid.reduce((a,b)=>a+b.med,0)/valid.length) : null;
+  let rank = "-", pctStr = "";
+  if (avg !== null && item.offerPrice > 0) {
+    const pct = ((avg - item.offerPrice) / item.offerPrice) * 100;
+    pctStr = `${pct >= 0 ? "+" : ""}${pct.toFixed(1)}%`;
+    if (pct >= 20) rank = "A";
+    else if (pct >= 5) rank = "B";
+    else if (pct > -5) rank = "C";
+    else rank = "D";
+  }
+  return { validCount: valid.length, total: Math.max(list.length, 3), avg, rank, pctStr, detail };
+}
+
+function getMonitorInfo(listingDateStr) {
+  const start = parseDate(listingDateStr);
+  const end = addDays(start, 90);
+  const today = parseDate(TODAY_STR);
+  const elapsed = Math.max(0, Math.floor((today - start) / 86400000));
+  const remaining = Math.floor((end - today) / 86400000);
+  return { endStr: fmtDate(end), elapsed, remaining, active: remaining >= 0 };
+}
+
+function buildPostSvg(item) {
+  const p = item.post || {};
+  const history = Array.isArray(p.history) && p.history.length ? p.history : [{ date: item.listingDate, price: p.openPrice || item.offerPrice }];
+  const offer = Number(item.offerPrice) || 0;
+  const openP = Number(p.openPrice) || offer;
+  const prices = history.map(h => Number(h.price) || 0);
+  const minVal = Math.min(...prices, offer || Infinity, openP || Infinity) * 0.94;
+  const maxVal = Math.max(...prices, offer || 0, openP || 0) * 1.04;
+  const span = Math.max(maxVal - minVal, 1);
+
+  const W = 760, H = 200, padL = 56, padR = 96, padT = 18, padB = 30;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const yOf = (v) => padT + plotH - ((v - minVal) / span) * plotH;
+  const xOf = (idx) => history.length === 1 ? padL + plotW / 2 : padL + (idx / (history.length - 1)) * plotW;
+
+  const yOffer = offer > 0 ? yOf(offer) : null;
+  const yOpen = openP > 0 ? yOf(openP) : null;
+  const pts = history.map((h, i) => `${xOf(i).toFixed(1)},${yOf(Number(h.price)||0).toFixed(1)}`).join(" ");
+  const dots = history.map((h, i) => {
+    const cx = xOf(i).toFixed(1), cy = yOf(Number(h.price)||0).toFixed(1);
+    const isLast = i === history.length - 1;
+    return `<circle cx="${cx}" cy="${cy}" r="${isLast?5:3.5}" fill="${isLast?'#0f766e':'#fff'}" stroke="#0f766e" stroke-width="2"><title>${h.date}: ¥${Number(h.price).toLocaleString()}</title></circle>`;
+  }).join("");
+
+  return `
+    <div class="chart-wrap">
+      <div class="chart-legend">
+        <span><i class="line-sample" style="border-color:#0f766e"></i>推移（3か月モニター）</span>
+        <span><i class="line-sample" style="border-color:#475569;border-top-style:dashed"></i>公募価格 ¥${offer.toLocaleString()}</span>
+        <span><i class="line-sample" style="border-color:#d97706;border-top-style:dotted"></i>初値 ¥${openP.toLocaleString()}</span>
+      </div>
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+        <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+plotH}" stroke="#cbd5e1" />
+        <line x1="${padL}" y1="${padT+plotH}" x2="${padL+plotW}" y2="${padT+plotH}" stroke="#cbd5e1" />
+        <text x="${padL-6}" y="${padT+10}" text-anchor="end" font-size="11" fill="#64748b">¥${Math.round(maxVal).toLocaleString()}</text>
+        <text x="${padL-6}" y="${padT+plotH}" text-anchor="end" font-size="11" fill="#64748b">¥${Math.round(minVal).toLocaleString()}</text>
+        ${yOffer !== null ? `<line x1="${padL}" y1="${yOffer.toFixed(1)}" x2="${padL+plotW}" y2="${yOffer.toFixed(1)}" stroke="#475569" stroke-width="1.6" stroke-dasharray="6,4" /><text x="${padL+plotW+6}" y="${(yOffer+4).toFixed(1)}" font-size="11" fill="#334155" font-weight="700">公募 ¥${offer.toLocaleString()}</text>` : ""}
+        ${yOpen !== null ? `<line x1="${padL}" y1="${yOpen.toFixed(1)}" x2="${padL+plotW}" y2="${yOpen.toFixed(1)}" stroke="#d97706" stroke-width="1.6" stroke-dasharray="3,3" /><text x="${padL+plotW+6}" y="${(yOpen+4).toFixed(1)}" font-size="11" fill="#b45309" font-weight="700">初値 ¥${openP.toLocaleString()}</text>` : ""}
+        <polyline fill="none" stroke="#0f766e" stroke-width="2.6" points="${pts}" />
+        ${dots}
+        <text x="${padL}" y="${H-8}" font-size="11" fill="#64748b">${history[0]?.date || item.listingDate}</text>
+        <text x="${padL+plotW}" y="${H-8}" text-anchor="end" font-size="11" fill="#64748b">${history[history.length-1]?.date || item.listingDate}</text>
+      </svg>
+    </div>
+  `;
+}
+
+function renderPost() {
+  const rows = filteredItems(true);
+  return rows.map(i => {
+    const p = i.post || {};
+    const offer = Number(i.offerPrice) || 0;
+    const openP = Number(p.openPrice) || 0;
+    const curP = Number(p.currentPrice ?? (p.history?.at(-1)?.price) ?? openP) || 0;
+    const openPct = offer ? (((openP - offer) / offer) * 100).toFixed(1) : "0.0";
+    const curPct = offer ? (((curP - offer) / offer) * 100).toFixed(1) : "0.0";
+    const mon = getMonitorInfo(i.listingDate);
+    return `
+      <div class="card">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="tag tag-real">実データ</span>
+          <span class="tag ${mon.active?"tag-monitor":"tag-done"}">${mon.active ? `3か月モニター中（残${mon.remaining}日）` : "3か月経過"}</span>
+          <strong>【${i.code}】${i.name}</strong> <span style="color:var(--muted)">上場 ${i.listingDate} 〜 ${mon.endStr}（経過 ${mon.elapsed}日）</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-box"><div class="metric-label">上場時条件金額</div><div class="metric-val">¥${Number(p.conditionAmount || offer * 100).toLocaleString()}</div></div>
+          <div class="metric-box"><div class="metric-label">公募価格</div><div class="metric-val">¥${offer.toLocaleString()}</div></div>
+          <div class="metric-box"><div class="metric-label">実際の初値（初値騰落率）</div><div class="metric-val">¥${openP.toLocaleString()} (${Number(openPct)>=0?"+":""}${openPct}%)</div></div>
+          <div class="metric-box"><div class="metric-label">現在株価（公募比）</div><div class="metric-val">¥${curP.toLocaleString()} (${Number(curPct)>=0?"+":""}${curPct}%)</div></div>
+        </div>
+        ${buildPostSvg(i)}
+      </div>
+    `;
+  }).join("") || `<div class="card">上場済み銘柄はありません。</div>`;
+}
+
+function populateBrokerFilter() {
+  const sel = document.getElementById("fBroker");
+  const set = new Set((db.items || []).flatMap(i => i.brokers || []));
+  const cur = sel.value;
+  sel.innerHTML = `<option value="all">すべて</option>` + [...set].map(b => `<option ${b===cur?"selected":""}>${b}</option>`).join("");
+}
+
+function filteredItems(listedOnly = null) {
+  const br = document.getElementById("fBroker").value;
+  const st = document.getElementById("fStatus").value;
+  return (db.items || []).filter(i => {
+    if (listedOnly !== null && Boolean(i.listed) !== listedOnly) return false;
+    if (br !== "all" && !(i.brokers || []).includes(br)) return false;
+    if (st !== "all" && (i.status || "未検討") !== st) return false;
+    return true;
+  });
+}
+
+function buildCalendarEvents(items) {
+  const evs = [];
+  items.forEach(i => {
+    if (i.bbStart && i.bbEnd) evs.push({ id: i.id, type: "bb", start: i.bbStart, end: i.bbEnd, label: `【${i.code}】${i.name}ブックビル期間` });
+    if (i.buyStart && i.buyEnd) evs.push({ id: i.id, type: "buy", start: i.buyStart, end: i.buyEnd, label: `【${i.code}】${i.name}申込期間` });
+    if (i.listingDate) evs.push({ id: i.id, type: "list", start: i.listingDate, end: i.listingDate, label: `【${i.code}】${i.name}上場日` });
+  });
+  return evs;
+}
+
+function renderCalendar() {
+  const items = filteredItems(null);
+  const events = buildCalendarEvents(items);
+  const firstOfMonth = new Date(calYear, calMonth, 1);
+  const startGrid = addDays(firstOfMonth, -firstOfMonth.getDay());
+  const lastOfMonth = new Date(calYear, calMonth + 1, 0);
+  const weeksCount = Math.ceil((firstOfMonth.getDay() + lastOfMonth.getDate()) / 7);
+  let weeksHtml = "";
+  for (let w = 0; w < weeksCount; w++) {
+    const wStart = addDays(startGrid, w * 7), wEnd = addDays(wStart, 6);
+    const wStartStr = fmtDate(wStart), wEndStr = fmtDate(wEnd);
+    let dayNumsHtml = "";
+    const dayCounts = Array(7).fill(0);
+    for (let d = 0; d < 7; d++) {
+      const cur = addDays(wStart, d), curStr = fmtDate(cur);
+      const isOther = cur.getMonth() !== calMonth, isToday = curStr === TODAY_STR;
+      const label = cur.getDate() === 1 ? `${cur.getMonth()+1}月 ${cur.getDate()}日` : `${cur.getDate()}`;
+      dayNumsHtml += `<div class="day-num ${isOther?'other-month':''} ${isToday?'today':''}"><span>${label}</span></div>`;
+    }
+    const weekEvs = events.filter(e => e.start <= wEndStr && e.end >= wStartStr).sort((a,b)=>a.start.localeCompare(b.start)||b.end.localeCompare(a.end));
+    weekEvs.forEach(e => { for (let d = 0; d < 7; d++) { const ds = fmtDate(addDays(wStart, d)); if (e.start <= ds && e.end >= ds) dayCounts[d]++; } });
+    const lanes = [[], []], barsHtmlList = [];
+    weekEvs.forEach(e => {
+      const sCol = e.start <= wStartStr ? 0 : Math.round((parseDate(e.start) - wStart) / 86400000);
+      const eCol = e.end >= wEndStr ? 6 : Math.round((parseDate(e.end) - wStart) / 86400000);
+      for (let l = 0; l < 2; l++) {
+        if (!lanes[l].some(r => !(eCol < r[0] || sCol > r[1]))) {
+          lanes[l].push([sCol, eCol]);
+          const contL = e.start < wStartStr ? "cont-left" : "", contR = e.end > wEndStr ? "cont-right" : "";
+          barsHtmlList.push(`<div class="ev-bar ${e.type} ${contL} ${contR}" style="grid-row:${l+1};grid-column:${sCol+1} / ${eCol+2};" onclick="openDayEvents('${e.start > wStartStr ? e.start : wStartStr}')">${e.label}</div>`);
+          break;
+        }
+      }
+    });
+    let moreRowHtml = "";
+    for (let d = 0; d < 7; d++) {
+      const ds = fmtDate(addDays(wStart, d));
+      const shownInDay = lanes.reduce((acc, l) => acc + (l.some(r => d >= r[0] && d <= r[1]) ? 1 : 0), 0);
+      const hidden = dayCounts[d] - shownInDay;
+      moreRowHtml += hidden > 0 ? `<button class="cal-more-btn" onclick="openDayEvents('${ds}')">他 ${hidden} 件</button>` : `<div></div>`;
+    }
+    weeksHtml += `<div class="cal-week"><div class="cal-days-bg"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="cal-day-nums">${dayNumsHtml}</div><div class="cal-bars">${barsHtmlList.join("")}</div><div class="cal-more-row">${moreRowHtml}</div></div>`;
+  }
+  return `<div class="cal-wrap"><div class="cal-head"><div class="cal-head-left"><button onclick="goToday()">今日</button><button onclick="moveMonth(-1)">＜</button><button onclick="moveMonth(1)">＞</button><span class="cal-title">${calYear}年 ${calMonth + 1}月</span></div><div class="cal-legend"><span><i class="legend-dot" style="background:var(--bar-bb)"></i>ブックビル期間</span><span><i class="legend-dot" style="background:var(--bar-buy)"></i>申込期間</span><span><i class="legend-dot" style="background:var(--bar-list)"></i>上場日</span></div></div><div class="cal-dow"><div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div></div>${weeksHtml}</div>`;
+}
+
+window.moveMonth = (delta) => { const d = new Date(calYear, calMonth + delta, 1); calYear = d.getFullYear(); calMonth = d.getMonth(); render(); };
+window.goToday = () => { const d = parseDate(TODAY_STR); calYear = d.getFullYear(); calMonth = d.getMonth(); render(); };
+window.openDayEvents = (dateStr) => {
+  const evs = buildCalendarEvents(filteredItems(null)).filter(e => e.start <= dateStr && e.end >= dateStr);
+  document.getElementById("dayModalTitle").textContent = `${dateStr} のIPO予定（${evs.length}件）`;
+  document.getElementById("dayModalBody").innerHTML = evs.length ? evs.map(e => `<div style="padding:8px;margin-bottom:6px;border-radius:6px;color:#fff;font-size:0.86rem;background:var(--bar-${e.type})">${e.label}<br><small>${e.start} 〜 ${e.end}</small></div>`).join("") : `<p style="color:var(--muted)">予定はありません。</p>`;
+  document.getElementById("dayModal").classList.add("open");
+};
+
+function renderList() {
+  const rows = filteredItems(false).sort((a,b) => a.listingDate.localeCompare(b.listingDate));
+  return rows.map(i => {
+    const est = calcEstimates(i);
+    const priceLabel = i.isEstimatedPrice ? "想定価格" : "公募価格";
+    const offerText = i.offerPrice ? `¥${Number(i.offerPrice).toLocaleString()}` : "未定";
+    const amt100 = i.offerPrice ? `¥${(Number(i.offerPrice)*100).toLocaleString()}` : "-";
+    const avgText = est.avg !== null ? `¥${est.avg.toLocaleString()} (${est.pctStr})` : "未取得（今後更新）";
+    const curStatus = i.status || "未検討";
+    return `
+      <div class="card">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span class="tag tag-real">実データ</span>
+          ${est.rank !== "-" ? `<span class="tag rank-${est.rank}">ランク ${est.rank}</span>` : ""}
+          <strong>【${i.code}】${i.name}</strong> <span style="color:var(--muted)">${i.market}</span>
+        </div>
+        <div class="metrics-grid">
+          <div class="metric-box"><div class="metric-label">${priceLabel}（100株目安）</div><div class="metric-val">${offerText} <small style="font-weight:400;color:var(--muted)">(${amt100})</small></div></div>
+          <div class="metric-box"><div class="metric-label">BB期間 / 購入申込期間</div><div class="metric-val">${i.bbStart}〜${i.bbEnd}<br><small style="font-weight:400;">申込: ${i.buyStart}〜${i.buyEnd}</small></div></div>
+          <div class="metric-box"><div class="metric-label">初値予想（均等平均・取得${est.validCount}/${est.total}）</div><div class="metric-val">${avgText}</div></div>
+          <div class="metric-box"><div class="metric-label">上場日 / 主幹事</div><div class="metric-val">${i.listingDate} <small style="font-weight:400;color:var(--muted)">(${i.lead})</small></div></div>
+        </div>
+        <div class="est-box">
+          <strong>3サイト予想初値（範囲は中央値）</strong>
+          <ul>${est.detail.map(d => `<li>${d.site}: <strong>${d.med !== null ? "¥"+d.med.toLocaleString() : "未取得"}</strong></li>`).join("")}</ul>
+        </div>
+        <div class="status-bar">
+          <strong>状況</strong>
+          <select onchange="updateStatus('${i.id}',this.value)">
+            ${STATUSES.map(s=>`<option ${curStatus===s?"selected":""}>${s}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+    `;
+  }).join("") || `<div class="card">該当なし</div>`;
+}
+
+function renderSettings() {
+  return `
+    <div class="card">
+      <h3>自動更新・データ管理</h3>
+      <p style="font-size:0.86rem;">最終データ更新: <strong>${db.lastUpdated || "未設定"}</strong></p>
+      <p style="font-size:0.84rem;color:var(--muted);">株価はGitHub Actionsにより毎日自動更新され、状況の変更はこのブラウザに保存されます。</p>
+      <button onclick="localStorage.removeItem('${LOCAL_STATUS_KEY}');location.reload();">状況の保存をリセット</button>
+    </div>
+  `;
+}
+
+window.updateStatus = (id, val) => {
+  const item = db.items.find(i => i.id === id);
+  if (item) {
+    item.status = val;
+    statusOverrides[id] = val;
+    localStorage.setItem(LOCAL_STATUS_KEY, JSON.stringify(statusOverrides));
+    render();
+  }
+};
+
+document.querySelectorAll(".nav-btn").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".nav-btn").forEach(x => x.classList.remove("active"));
+  b.classList.add("active"); currentView = b.dataset.view; render();
+});
+["fBroker","fStatus"].forEach(id => document.getElementById(id).onchange = render);
+
+function render() {
+  populateBrokerFilter();
+  const shown = filteredItems(null).length;
+  document.getElementById("syncBanner").textContent = `表示: ${shown}件 / 更新: ${db.lastUpdated || "-"}`;
+  const area = document.getElementById("viewArea");
+  if (currentView === "calendar") area.innerHTML = renderCalendar();
+  else if (currentView === "list") area.innerHTML = renderList();
+  else if (currentView === "post") area.innerHTML = renderPost();
+  else area.innerHTML = renderSettings();
+}
+init();
+</script>
+</body>
+</html>
